@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Choosing the ridge. For every layer, rank and calibration size $m$ the oracle is the $\lambda$ on the grid $\{0,10^{-6},10^{-4},10^{-3},10^{-2},10^{-1},1\}$ (relative) with the smallest measured excess; entries are the median and, in brackets, the maximum over all cases of the excess of each rule divided by the oracle excess ($1$ is optimal; excesses below $10^{-3}$ are floored at $10^{-3}$, so that differences that do not matter are not amplified). Fixed rules use the same $\lambda_{\rm rel}$ everywhere; the last three are the calibration-only rules of Algorithm~\ref{alg:ridge}.}
+\label{tab:ridge}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & $0$ & $10^{-4}$ & $10^{-2}$ & CV & cert. & bound \\
+\midrule
+GPT-2 & 1.04\,[3.45] & 1.04\,[3.44] & 1.03\,[3.24] & 1.00\,[1.39] & 1.44\,[15.6] & 1.01\,[6.36] \\
+OPT-1.3B & 1.12\,[5.51] & 1.12\,[5.45] & 1.10\,[3.26] & 1.00\,[1.33] & 1.21\,[9.21] & 1.01\,[4.97] \\
+Llama-2-7B & 1.19\,[357] & 1.19\,[3.56] & 1.13\,[3.16] & 1.00\,[1.34] & 1.06\,[17.7] & 1.00\,[4.36] \\
+Llama-3.1-8B & 1.10\,[1027] & 1.09\,[2.77] & 1.06\,[2.43] & 1.00\,[1.24] & 1.30\,[21.0] & 1.03\,[7.73] \\
+Mistral-7B & 1.15\,[5278] & 1.15\,[3.22] & 1.16\,[81.8] & 1.00\,[1.47] & 1.14\,[133] & 1.00\,[15.6] \\
+Qwen2.5-7B & 1.07\,[77.1] & 1.07\,[2.99] & 1.04\,[2.39] & 1.00\,[1.23] & 1.25\,[21.5] & 1.04\,[6.87] \\
+ViT-B/16 & 1.04\,[4.92] & 1.05\,[588] & 1.07\,[$1.2\times10^{4}$] & 1.00\,[1.50] & 1.18\,[5912] & 1.00\,[728] \\
+\midrule
+all & 1.09\,[5278] & 1.09\,[588] & 1.07\,[$1.2\times10^{4}$] & 1.00\,[1.50] & 1.22\,[5912] & 1.01\,[728] \\
+\bottomrule
+\end{tabular}
+\end{table}

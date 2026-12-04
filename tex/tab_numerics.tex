@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The same estimator evaluated by seven algorithms, at $\varphi=0.25$: measured ratio $\|X(W-\tM)\|_F/\mathcal R$ against a $2^{18}$-token reference, for undamped sample whiteners with $m$ calibration tokens. ``proj.'' is the projection form; ``LU'', ``Chol.'', ``pinv'' and ``QR'' apply the inverse of the symmetric root or of the Cholesky factor by an LU solve, a triangular solve, the SVD pseudo-inverse and a GPU least-squares solve; ``inv.'' forms the inverse of a jittered Cholesky factor explicitly. The suffix gives the precision (64 or 32 bits); ``sing.'' marks a singular $\Sigma_m$.}
+\label{tab:numerics}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$m$ & cond. & proj.\,64 & LU\,64 & Chol.\,64 & pinv\,64 & QR\,64 & proj.\,32 & inv.\,32 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{GPT-2, B5/mlp-in, $d=768$, $d_2=3072$, $r=192$}} \\
+\quad 1024 & $1.4\times10^{7}$ & 1.21 & 1.21 & 1.21 & 1.21 & 1.21 & 1.21 & 1.21 \\
+\quad 4096 & $3.0\times10^{6}$ & 1.09 & 1.09 & 1.09 & 1.09 & 1.09 & 1.09 & 1.09 \\
+\quad 16384 & $2.1\times10^{6}$ & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 \\
+\quad 65536 & $2.0\times10^{6}$ & 1.02 & 1.02 & 1.02 & 1.02 & 1.02 & 1.02 & 1.02 \\
+\multicolumn{9}{@{}l}{\emph{GPT-2, B5/mlp-out, $d=3072$, $d_2=768$, $r=192$}} \\
+\quad 1024 & sing. & 1.13 & 38.6 & 1.13 & 1.30 & 27.1 & 1.13 & 1.13 \\
+\quad 4096 & $4.2\times10^{5}$ & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 \\
+\quad 16384 & $6.0\times10^{4}$ & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 & 1.03 \\
+\quad 65536 & $4.0\times10^{4}$ & 1.01 & 1.01 & 1.01 & 1.01 & 1.01 & 1.01 & 1.01 \\
+\multicolumn{9}{@{}l}{\emph{Llama-2-7B, B31/attn-in, $d=4096$, $d_2=4096$, $r=1024$}} \\
+\quad 1024 & sing. & 1.63 & $1.1\times10^{4}$ & 1.63 & 2.13 & $1.0\times10^{4}$ & 1.63 & 1.63 \\
+\quad 4096 & sing. & 1.36 & 44.2 & 1.36 & 1.36 & 41.3 & 1.36 & 1.36 \\
+\quad 16384 & $2.3\times10^{4}$ & 1.19 & 1.19 & 1.19 & 1.19 & 1.19 & 1.19 & 1.19 \\
+\quad 65536 & $1.4\times10^{4}$ & 1.12 & 1.12 & 1.12 & 1.12 & 1.12 & 1.12 & 1.12 \\
+\multicolumn{9}{@{}l}{\emph{Llama-2-7B, B31/mlp-out, $d=11008$, $d_2=4096$, $r=1024$}} \\
+\quad 1024 & sing. & 1.57 & 935 & 1.57 & 1.81 & 846 & 1.57 & 1.56 \\
+\quad 4096 & sing. & 1.28 & 2573 & 1.28 & 1.38 & 311 & 1.28 & 1.28 \\
+\quad 16384 & $5.2\times10^{7}$ & 1.14 & 1.14 & 1.14 & 1.14 & 1.14 & 1.14 & 1.14 \\
+\quad 65536 & $1.2\times10^{7}$ & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 & 1.07 \\
+\bottomrule
+\end{tabular}
+\end{table}

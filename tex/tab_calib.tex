@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Dependence between calibration tokens and sensitivity to the reference. ``cont./i.i.d.'' is the median over layers and ranks of the measured squared excess of contiguous windows divided by that of the same number of Bernoulli-sampled tokens, at $m=16384$; $\bar B_\lambda$ and $\max B_\lambda$ are the mean and maximum over windows of $\|Y_j\|_{\op}$, the norm of the whitened window second moment that enters Eq.~\eqref{eq:bernstein}, at $\lambda_{\rm rel}=10^{-2}$, to be compared with $d_\lambda/T$ ($T=512$; $197$ for ViT-B/16), the value for independent tokens; ``lev.'' is the largest token leverage divided by its mean $d_\lambda$. The last two columns treat a reference sixteen times smaller ($2^{16}$ tokens; $256$ images for ViT-B/16) as a surrogate for the full one: median ratio and discrepancy. --: not measured, since i.i.d.-like calibration sets were formed for the first three models only.}
+\label{tab:calib}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & cont./i.i.d. & $\bar B_\lambda$ & $\max B_\lambda$ & $d_\lambda/T$ & lev. & ratio, $2^{16}$ & $\rho$, $2^{16}$ \\
+\midrule
+GPT-2 & 2.7 & 70.5 & 1250.3 & 1.43 & 6.5 & 1.0161 & 6.01 \\
+OPT-1.3B & 2.3 & 254.7 & 5172.8 & 3.84 & 7.9 & 1.0362 & 14.35 \\
+Llama-2-7B & 2.0 & 404.8 & 2739.3 & 7.80 & 5.4 & 1.0552 & 19.75 \\
+Llama-3.1-8B & -- & 422.8 & 3389.6 & 7.74 & 5.3 & 1.0546 & 23.06 \\
+Mistral-7B & -- & 395.9 & 2168.6 & 7.71 & 4.7 & 1.0498 & 21.52 \\
+Qwen2.5-7B & -- & 307.7 & 3529.5 & 6.29 & 7.7 & 1.0478 & 18.38 \\
+ViT-B/16 & -- & 111.4 & 1886.8 & 3.76 & 3.8 & 1.0095 & 4.47 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Inference cost of rank-$r$ factorizations on one A100-SXM4-80GB in half precision. Top: speed-up of $(xU)V$ over $xW$ for the Llama-2-7B shapes, for a single token and for $8192$ tokens; bottom: Llama-2-7B with every linear layer of every block factorized, prefill time for $2048$ tokens and greedy decoding throughput at batch size one, in eager mode and with each decoding step replayed as a CUDA graph (static key--value cache, \texttt{torch.compile}). Ranks are rounded down to multiples of $64$. The cost depends on the ranks only; every surrogate whitener produces factors of the same shapes.}
+\label{tab:latency}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$4096\times4096$} & \multicolumn{2}{c}{$4096\times11008$} & \multicolumn{2}{c}{$11008\times4096$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+parameters kept & 1 token & 8192 & 1 token & 8192 & 1 token & 8192 \\
+\midrule
+80\% & 0.83$\times$ & 1.14$\times$ & 1.01$\times$ & 1.20$\times$ & 1.03$\times$ & 1.19$\times$ \\
+60\% & 0.92$\times$ & 1.62$\times$ & 1.25$\times$ & 1.53$\times$ & 1.21$\times$ & 1.56$\times$ \\
+40\% & 0.97$\times$ & 2.36$\times$ & 1.57$\times$ & 2.36$\times$ & 1.56$\times$ & 2.42$\times$ \\
+\midrule
+& params & prefill (ms) & \multicolumn{2}{c}{decode (tokens/s)} & & \\
+\cmidrule(lr){4-5}
+& & & eager & graphs & & \\
+\midrule
+100\% & 6.74B & 182 & 48.8 & 82.8 & & \\
+80\% & 5.37B & 164 & 39.0 & 79.3 & & \\
+60\% & 4.04B & 143 & 38.7 & 94.2 & & \\
+40\% & 2.74B & 116 & 39.0 & 113.2 & & \\
+\bottomrule
+\end{tabular}
+\end{table}

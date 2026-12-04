@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{GPT-2 layer statistics with the $2^{20}$-token reference second moment and $r=\lfloor\min(d,d_2)/8\rfloor$: effective rank, amplification factor of Theorem~\ref{thm:factor}, optimal relative error, and the constants $\chi^\star$, $\bar\chi$ of Corollary~\ref{cor:additive-rel} and $\nu^\star$ of \eqref{eq:nu}.}
+\label{tab:layers}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Layer & $d$ & $d_2$ & $r$ & $\erank(\Sigma)$ & $\sigma_1/g_r$ & $\mathcal R/\|XW\|_F$ & $\chi^\star$ & $\bar\chi$ & $\nu^\star$ \\
+\midrule
+B0/attn-in & 768 & 2304 & 96 & 11.3 & 1190 & 0.288 & 136 & 248 & 2.00 \\
+B0/attn-out & 768 & 768 & 96 & 2.4 & 5767 & 0.157 & 1710 & 4910 & 5.36 \\
+B0/mlp-in & 768 & 3072 & 96 & 3.6 & $1.0\times10^{4}$ & 0.237 & 584 & 842 & 2.70 \\
+B0/mlp-out & 3072 & 768 & 96 & 3.9 & 2295 & 0.580 & 1918 & 2575 & 2.41 \\
+B5/attn-in & 768 & 2304 & 96 & 2.8 & 7218 & 0.309 & 1532 & 2403 & 5.51 \\
+B5/attn-out & 768 & 768 & 96 & 2.4 & $1.2\times10^{4}$ & 0.525 & 1373 & 2266 & 4.34 \\
+B5/mlp-in & 768 & 3072 & 96 & 3.4 & 6478 & 0.301 & 629 & 918 & 2.82 \\
+B5/mlp-out & 3072 & 768 & 96 & 5.0 & 2115 & 0.724 & 1736 & 2578 & 2.83 \\
+B11/attn-in & 768 & 2304 & 96 & 5.2 & 2539 & 0.509 & 380 & 533 & 2.56 \\
+B11/attn-out & 768 & 768 & 96 & 2.0 & $2.8\times10^{4}$ & 0.068 & 2771 & 5533 & 7.28 \\
+B11/mlp-in & 768 & 3072 & 96 & 5.3 & 9788 & 0.329 & 327 & 494 & 2.28 \\
+B11/mlp-out & 3072 & 768 & 96 & 4.7 & 7217 & 0.349 & 2820 & 3842 & 4.35 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Validity and tightness of the transfer bounds over all layer--surrogate--rank triples of the seven models; ``fixed'' denotes the identity, diagonal and ASVD whiteners, ``sample'' the undamped sample second moments (contiguous, i.i.d.-like and smaller references), ``damped'' the ridge-damped ones. For each class of surrogates the first row gives the median and the second the 90th percentile of the ratio bound$/$measured; a bound is valid when this is at least $1$. The last two rows count the cases where the bound is finite and, among them, those where it holds; --: not applicable, since the damped bound concerns damped surrogates only.}
+\label{tab:tight}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Surrogates & & $\rho$ & $\rhoW$ & additive & interp. & damped \\
+\midrule
+fixed & median & 286 & 139 & 39.0 & 39.0 & -- \\
+ & 90\% & 6156 & 3859 & 159 & 159 & -- \\
+sample & median & 11.8 & 9.31 & 17.1 & 10.8 & -- \\
+ & 90\% & 216 & 144 & 52.1 & 31.7 & -- \\
+damped & median & 60.4 & 40.6 & 17.2 & 12.6 & 15.6 \\
+ & 90\% & 7889 & 6224 & 47.0 & 36.1 & 563 \\
+\midrule
+cases where finite & & 11{,}988 & 12{,}576 & 13{,}968 & 13{,}968 & 9{,}888 \\
+\quad of which valid & & 11{,}988 & 12{,}576 & 13{,}968 & 13{,}968 & 9{,}888 \\
+\bottomrule
+\end{tabular}
+\end{table}

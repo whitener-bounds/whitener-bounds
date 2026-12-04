@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Activation second moments across architectures, over the profiled layers of each model (input of the attention projections, of the attention output projection, and of the two MLP matrices, in the first, middle and last block). $\nu^\star$ (Eq.~\eqref{eq:nu}) and the amplification $\sigma_1/g_r$ (order of magnitude) are at one eighth of full rank; $d_\lambda/d$ is the median effective dimension relative to the width at $\lambda_{\rm rel}=10^{-2}$. Ranges are min--max; $\nu^\star$ gives the median and the range.}
+\label{tab:models}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & widths & $\erank(\Sigma)$ & $d/\erank$ & $\nu^\star$ & $\sigma_1/g_r$ & $d_{\lambda}/d$ \\
+\midrule
+GPT-2 & 768, 3072 & 2.0--11.3 & 68--795 & 2.8 [2.0, 7.28] & $10^{3}$--$10^{4}$ & 0.94 \\
+OPT-1.3B & 2048, 8192 & 1.1--8.5 & 240--5877 & 3.4 [2.4, 38.4] & $10^{3}$--$10^{5}$ & 0.94 \\
+Llama-2-7B & 4096, 11008 & 2.1--22.8 & 230--2139 & 2.4 [1.5, 76.0] & $10^{4}$--$10^{6}$ & 0.95 \\
+Llama-3.1-8B & 4096, 14336 & 1.6--20.0 & 239--3441 & 3.2 [1.6, 16.9] & $10^{3}$--$10^{5}$ & 0.96 \\
+Mistral-7B & 4096, 14336 & 1.3--21.6 & 242--10556 & 3.1 [1.5, 141] & $10^{4}$--$10^{6}$ & 0.95 \\
+Qwen2.5-7B & 3584, 18944 & 2.2--41.5 & 386--8490 & 3.8 [1.2, 17.3] & $10^{3}$--$10^{5}$ & 0.85 \\
+ViT-B/16 & 768, 3072 & 1.2--14.3 & 54--2553 & 2.3 [1.4, 17.2] & $10^{2}$--$10^{4}$ & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}

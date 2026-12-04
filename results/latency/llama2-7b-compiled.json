@@ -1,0 +1,38 @@
+{
+ "device": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.6.0+cu124",
+ "model": [
+  {
+   "keep": 1.0,
+   "params": 6738415616,
+   "weight_gb": 12.551277160644531,
+   "eager_tok_s": 48.81547398880574,
+   "graph_tok_s": 82.79171863299925,
+   "compiled": true
+  },
+  {
+   "keep": 0.8,
+   "params": 5373693952,
+   "weight_gb": 10.009284973144531,
+   "eager_tok_s": 39.01398892459034,
+   "graph_tok_s": 79.29302738396336,
+   "compiled": true
+  },
+  {
+   "keep": 0.6,
+   "params": 4043051008,
+   "weight_gb": 7.530769348144531,
+   "eager_tok_s": 38.706318124912976,
+   "graph_tok_s": 94.22484320960797,
+   "compiled": true
+  },
+  {
+   "keep": 0.4,
+   "params": 2738098176,
+   "weight_gb": 5.100105285644531,
+   "eager_tok_s": 39.04641509943233,
+   "graph_tok_s": 113.18012934717134,
+   "compiled": true
+  }
+ ]
+}

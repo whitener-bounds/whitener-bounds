@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{End-to-end effect of the surrogate whitener on GPT-2: every MLP matrix ($24$) compressed to a fraction $\varphi$ of full rank; WikiText-2 perplexity (uncompressed: 29.95). ``exc.'' is the mean over the $24$ matrices of the layer-wise excess $\|X(W-\tM)\|_F/\mathcal R-1$ at the same $\varphi$, measured against the $2^{20}$-token reference of the uncompressed model. Independent (ind.) and sequential (seq.) calibration; mean $\pm$ standard deviation over three calibration draws where the surrogate depends on them.}
+\label{tab:ppl}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{$\varphi=0.5$} & \multicolumn{3}{c}{$\varphi=0.25$} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Surrogate & exc. & ind. & seq. & exc. & ind. & seq. \\
+\midrule
+identity (plain SVD) & 0.499 & 2\,556 & 2\,556 & 0.327 & 5\,592 & 5\,592 \\
+diagonal, $\diag\Sigma_m$ & 0.341 & 232.5{\scriptsize$\pm$0.26} & 217.9{\scriptsize$\pm$0.25} & 0.231 & 18\,268{\scriptsize$\pm$248} & 15\,772{\scriptsize$\pm$583} \\
+ASVD, $\alpha=\frac12$ & 0.356 & 471.9{\scriptsize$\pm$1.6} & 413.1{\scriptsize$\pm$0.91} & 0.245 & 10\,002{\scriptsize$\pm$37.7} & 16\,694{\scriptsize$\pm$193} \\
+$\Sigma_m$, $m=1024$ & 0.393 & 120.9{\scriptsize$\pm$16.2} & 108.0{\scriptsize$\pm$14.7} & 0.215 & 2\,072{\scriptsize$\pm$636} & 847.5{\scriptsize$\pm$236} \\
+$\Sigma_m$, $m=4096$ & 0.195 & 61.40{\scriptsize$\pm$1.6} & 55.79{\scriptsize$\pm$1.0} & 0.115 & 1\,058{\scriptsize$\pm$193} & 270.5{\scriptsize$\pm$24.5} \\
+$\Sigma_m$, $m=16384$ & 0.074 & 48.49{\scriptsize$\pm$0.22} & 46.21{\scriptsize$\pm$0.29} & 0.046 & 639.2{\scriptsize$\pm$58.3} & 171.4{\scriptsize$\pm$2.3} \\
+$\Sigma_m$, $m=65536$ & 0.028 & 45.31{\scriptsize$\pm$0.18} & 43.60{\scriptsize$\pm$0.06} & 0.018 & 484.1{\scriptsize$\pm$30.3} & 148.1{\scriptsize$\pm$1.8} \\
+$\Sigma_m$, $m=262144$ & 0.013 & 44.51{\scriptsize$\pm$0.10} & 42.85{\scriptsize$\pm$0.08} & 0.008 & 436.9{\scriptsize$\pm$12.3} & 143.0{\scriptsize$\pm$1.0} \\
+$\Sigma_{1024}+\lambda I$, $10^{-2}$ & 0.374 & 111.9{\scriptsize$\pm$12.3} & 100.6{\scriptsize$\pm$11.5} & 0.211 & 1\,963{\scriptsize$\pm$608} & 822.7{\scriptsize$\pm$187} \\
+$\Sigma_{4096}+\lambda I$, $10^{-4}$ & 0.194 & 61.39{\scriptsize$\pm$1.6} & 55.78{\scriptsize$\pm$1.0} & 0.115 & 1\,057{\scriptsize$\pm$193} & 270.5{\scriptsize$\pm$24.5} \\
+$\Sigma_{4096}+\lambda I$, $10^{-2}$ & 0.188 & 60.55{\scriptsize$\pm$1.5} & 55.29{\scriptsize$\pm$1.1} & 0.113 & 983.7{\scriptsize$\pm$175} & 274.6{\scriptsize$\pm$25.5} \\
+CV ridge, $m=4096$ & 0.143 & 61.75{\scriptsize$\pm$3.2} & 57.08{\scriptsize$\pm$2.8} & 0.091 & 1\,134{\scriptsize$\pm$39.8} & 301.4{\scriptsize$\pm$42.5} \\
+certificate ridge, $m=4096$ & 0.158 & 75.73{\scriptsize$\pm$1.8} & 60.99{\scriptsize$\pm$0.78} & 0.093 & 1\,435{\scriptsize$\pm$77.7} & 648.4{\scriptsize$\pm$46.8} \\
+bound ridge, $m=4096$ & 0.158 & 75.73{\scriptsize$\pm$1.8} & 60.99{\scriptsize$\pm$0.78} & 0.093 & 1\,435{\scriptsize$\pm$77.7} & 648.4{\scriptsize$\pm$46.8} \\
+CV ridge, $m=16384$ & 0.067 & 49.40{\scriptsize$\pm$0.22} & 46.26{\scriptsize$\pm$0.23} & 0.041 & 581.6{\scriptsize$\pm$27.1} & 184.6{\scriptsize$\pm$5.0} \\
+reference $\Sigma$ ($2^{20}$) & 0.000 & 44.28 & 42.59 & 0.000 & 456.4 & 140.2 \\
+$\Sigma+\lambda I$, $10^{-4}$ & 0.000 & 44.27 & 42.59 & 0.000 & 455.8 & 140.2 \\
+$m=1024$, inverse (QR) & 81.214 & $3.0{\times}10^{8}$ & 16\,082 & 39.799 & $3.7{\times}10^{8}$ & $2.5{\times}10^{6}$ \\
+$m=1024$, pseudo-inverse & 0.583 & 159.0 & 159.4 & 0.269 & 1\,195 & 641.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

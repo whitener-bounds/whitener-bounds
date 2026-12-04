@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{End-to-end effect of the surrogate whitener on Llama-2-7B: every linear layer of every block compressed to keep a fraction of its parameters; WikiText-2 and C4 perplexity (uncompressed: 5.47 and 7.26), with independent (ind.) and sequential (seq.) calibration on $2048$-token windows. ``div.'' marks a non-finite perplexity: the least-squares evaluation returns non-finite weights; --: with sequential calibration, that run did not complete.}
+\label{tab:ppl-llama}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{$80\%$ of parameters} & \multicolumn{4}{c}{$60\%$ of parameters} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{WikiText-2} & \multicolumn{2}{c}{C4} & \multicolumn{2}{c}{WikiText-2} & \multicolumn{2}{c}{C4} \\
+Surrogate & ind. & seq. & ind. & seq. & ind. & seq. & ind. & seq. \\
+\midrule
+identity (plain SVD) & 18\,119 & 18\,119 & 27\,526 & 27\,526 & 39\,571 & 39\,571 & 55\,850 & 55\,850 \\
+diagonal, $\diag\Sigma_m$ & 27.00 & 26.55 & 38.24 & 36.12 & 574.2 & 232.8 & 854.5 & 353.0 \\
+ASVD, $\alpha=\frac12$ & 99.30 & 65.76 & 118.7 & 118.2 & 4\,342 & 1\,378 & 4\,405 & 1\,555 \\
+$\Sigma_m$, $m=4096$ & 24.14 & 22.65 & 61.39 & 49.89 & 112.4 & 93.67 & 493.1 & 273.3 \\
+$\Sigma_m$, $m=16384$ & 11.48 & 11.56 & 27.78 & 26.09 & 30.95 & 29.86 & 127.2 & 105.9 \\
+$\Sigma_m$, $m=65536$ & 9.44 & 9.61 & 22.46 & 21.91 & 20.46 & 20.68 & 85.21 & 76.18 \\
+$\Sigma_m$, $m=262144$ & 8.61 & 8.87 & 19.76 & 19.51 & 17.15 & 17.71 & 69.96 & 59.90 \\
+$\Sigma_{4096}+\lambda I$, $10^{-4}$ & 22.96 & 21.64 & 57.24 & 46.75 & 109.6 & 91.86 & 476.8 & 263.8 \\
+$\Sigma_{16384}+\lambda I$, $10^{-4}$ & 11.42 & 11.50 & 27.58 & 25.87 & 30.77 & 29.61 & 125.9 & 105.1 \\
+$\Sigma_{16384}+\lambda I$, $10^{-2}$ & 11.24 & 11.31 & 26.72 & 25.04 & 30.58 & 28.70 & 124.9 & 99.71 \\
+$\Sigma_{65536}+\lambda I$, $10^{-4}$ & 9.42 & 9.60 & 22.37 & 21.79 & 20.42 & 20.61 & 84.92 & 75.39 \\
+CV ridge, $m=16384$ & 10.32 & 10.07 & 20.07 & 18.34 & 34.98 & 30.56 & 145.7 & 87.34 \\
+certificate ridge, $m=16384$ & 10.48 & 10.28 & 20.21 & 18.71 & 36.71 & 31.48 & 161.0 & 92.42 \\
+$m=4096$, inverse (QR) & div. & -- & div. & -- & div. & -- & div. & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

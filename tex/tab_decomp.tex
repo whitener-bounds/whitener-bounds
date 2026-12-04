@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering\small
+\caption{Where the additive bound loses. Each entry is the median, over all layer--surrogate--rank triples of a class, of a term of the chain \eqref{eq:additive-diff}--\eqref{eq:additive-bound} divided by $\mathcal R^2$: the true squared excess $f(\tM)/f(\Ms)-1$, the surrogate's regret $\big(\tf(\Ms)-\tf(\tM)\big)/\mathcal R^2$, the loss of cancellation between the two traces, and the loss from replacing $\Gamma$ by $\|\Gamma\|_{\op}$.}
+\label{tab:decomp}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Surrogates & excess & regret & cancellation & operator norm \\
+\midrule
+fixed (identity, diagonal, ASVD) & 0.80 & 19.1 & 189 & 1226 \\
+undamped sample & 0.13 & 0.13 & 0.00 & 359 \\
+damped & 0.20 & 0.24 & 0.01 & 384 \\
+\bottomrule
+\end{tabular}
+\end{table}
