@@ -21,9 +21,10 @@ transfers to the compressed layer. In short:
 - The recovered factors admit no such bound: their error carries the inverse spectral gap, and
   a layer can have entirely wrong factors with near-optimal output.
 - Activation second moments have effective ranks 54 to 1.1 × 10⁴ times smaller than the width.
-  An interpolated bound exploits this; for damped surrogates it separates a variance term,
-  governed by an effective dimension, from an explicit bias. Further results cover dependent
-  calibration tokens and link layer-wise to end-to-end errors.
+  An interpolated bound exploits this; for damped surrogates, the multiplicative bound applied to
+  the damped objective separates a variance term, governed by an effective dimension, from an
+  explicit bias. Further results cover dependent calibration tokens and link layer-wise to
+  end-to-end errors.
 - On six language models up to 8B parameters and a vision transformer, every bound holds on all
   13,968 measured cases, and mean layer-wise excess predicts perplexity with rank correlation
   about 0.9; its main failure, diagonal whitening under aggressive compression, is explained by
