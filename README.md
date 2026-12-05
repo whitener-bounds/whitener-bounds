@@ -15,19 +15,22 @@ reduced-rank regression, at different whitening matrices: the identity, diagonal
 or damped sample second moments. The paper studies how the error of the whitener
 transfers to the compressed layer. In short:
 
-- A multiplicative bound charges the spread of the generalized eigenvalues of the surrogate
-  and true second moments. It needs no spectral gap, conditioning or invertibility, and it is
-  exactly the worst case over layers for every pair of second moments.
-- The recovered factors admit no such bound: their error carries the inverse spectral gap, and
-  a layer can have entirely wrong factors with near-optimal output.
-- Activation second moments have effective ranks 54 to 1.1 × 10⁴ times smaller than the width.
-  An interpolated bound exploits this; for damped surrogates, the multiplicative bound applied to
-  the damped objective separates a variance term, governed by an effective dimension, from an
-  explicit bias. Further results cover dependent calibration tokens and link layer-wise to
-  end-to-end errors.
+- A multiplicative bound controls the layer error, relative to the optimum, by the spread of the
+  generalized eigenvalues of the whitener and the true second moment. It needs no spectral gap,
+  conditioning or invertibility, and is exactly the worst case over layers for every pair of
+  second moments.
+- The recovered factors admit no such bound: their error grows with the inverse spectral gap,
+  and entirely wrong factors can give near-optimal output.
+- In every model studied, activation second moments have effective ranks 54 to 1.1 × 10⁴ times
+  smaller than the width. Even for accurate whiteners, this makes the multiplicative bound
+  large. An interpolated bound between the multiplicative and an additive bound is never worse
+  than either and always finite.
+- For damped whiteners, the multiplicative bound applied to the damped objective separates a
+  variance term, governed by an effective dimension, from an explicit bias. Further results
+  cover dependent calibration tokens and link layer-wise to end-to-end errors.
 - On six language models up to 8B parameters and a vision transformer, every bound holds on all
-  13,968 measured cases, and mean layer-wise excess predicts perplexity with rank correlation
-  about 0.9; its main failure, diagonal whitening under aggressive compression, is explained by
+  13,968 cases. On GPT-2, mean layer-wise excess predicts perplexity with rank correlation
+  about 0.9. Its main failure, diagonal whitening under aggressive compression, is explained by
   activation drift.
 
 This repository contains the experiments, the JSON summaries of every run behind the paper,
