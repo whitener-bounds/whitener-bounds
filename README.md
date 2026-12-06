@@ -8,30 +8,27 @@ Code and result summaries for the paper
 
 Project page: [whitener-bounds.github.io](https://whitener-bounds.github.io/)
 
-Activation-aware low-rank compression replaces a layer's weight matrix by a rank-*r*
-factorization that preserves the layer's outputs on calibration data. Many such methods
-(plain SVD, ASVD, SVD-LLM and CARE, for example) evaluate the same classical estimator,
-reduced-rank regression, at different whitening matrices: the identity, diagonal statistics
-or damped sample second moments. The paper studies how the error of the whitener
-transfers to the compressed layer. In short:
+Activation-aware low-rank compression replaces each weight matrix by two thin factors chosen to
+preserve the layer's outputs on calibration data. Many methods (plain SVD, ASVD, SVD-LLM and
+CARE, for example) compute these factors with one classical estimator, reduced-rank regression,
+and differ in the whitener, a stand-in for the activation second moment: the identity, a
+diagonal matrix or a sample second moment, often damped. The paper studies how errors in the
+whitener transfer to the compressed layer. In short:
 
-- A multiplicative bound controls the layer error, relative to the optimum, by the spread of the
-  generalized eigenvalues of the whitener and the true second moment. It needs no spectral gap,
-  conditioning or invertibility, and is exactly the worst case over layers for every pair of
-  second moments.
-- The recovered factors admit no such bound: their error grows with the inverse spectral gap,
-  and entirely wrong factors can give near-optimal output.
-- In every model studied, activation second moments have effective ranks 54 to 1.1 × 10⁴ times
-  smaller than the width. Even for accurate whiteners, this makes the multiplicative bound
-  large. An interpolated bound between the multiplicative and an additive bound is never worse
-  than either and always finite.
+- The compressed layer's error is at most the optimal error times a constant set by the
+  generalized eigenvalues of the whitener and the true second moment. This multiplicative bound
+  needs no spectral gap, conditioning or invertibility, and it is sharp.
+- The factors themselves obey no such bound: a nearly exact whitener can give entirely wrong
+  factors and a near-optimal output.
+- In the models studied, most input directions carry almost no activation energy, so the
+  constant is large even for accurate whiteners. An interpolated bound between the
+  multiplicative bound and an additive one is never worse than either and always finite.
 - For damped whiteners, the multiplicative bound applied to the damped objective separates a
-  variance term, governed by an effective dimension, from an explicit bias. Further results
-  cover dependent calibration tokens and link layer-wise to end-to-end errors.
-- On six language models up to 8B parameters and a vision transformer, every bound holds on all
-  13,968 cases. On GPT-2, mean layer-wise excess predicts perplexity with rank correlation
-  about 0.9. Its main failure, diagonal whitening under aggressive compression, is explained by
-  activation drift.
+  variance term, governed by an effective dimension, from an explicit bias. The calibration
+  data needed then scale with this dimension, not the width, even for dependent tokens.
+- On six language models of up to 8B parameters and a vision transformer, every bound holds in
+  all 13,968 cases. On GPT-2, the average layer error ranks the whiteners nearly as perplexity
+  does, and activation drift explains the main exception.
 
 This repository contains the experiments, the JSON summaries of every run behind the paper,
 and the scripts that turn them into its tables, figures and the numbers its text quotes.
