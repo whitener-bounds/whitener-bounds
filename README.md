@@ -15,9 +15,9 @@ and differ in the whitener, a stand-in for the activation second moment: the ide
 diagonal matrix or a sample second moment, often damped. The paper studies how errors in the
 whitener transfer to the compressed layer. In short:
 
-- The compressed layer's error is at most the optimal error times a constant set by the
-  generalized eigenvalues of the whitener and the true second moment. This multiplicative bound
-  needs no spectral gap, conditioning or invertibility, and it is sharp.
+- The layer's output error is at most the optimal error times a constant set by the generalized
+  eigenvalues of the whitener and the true second moment. This multiplicative bound needs no
+  spectral gap, conditioning or invertibility, and it is sharp.
 - The factors themselves obey no such bound: a nearly exact whitener can give entirely wrong
   factors and a near-optimal output.
 - In the models studied, most input directions carry almost no activation energy, so the
