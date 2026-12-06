@@ -22,8 +22,9 @@ whitener transfer to the compressed layer. In short:
   factors and a near-optimal output.
 - In six language models of up to 8B parameters and a vision transformer, most input directions
   carry almost no activation energy. This makes the constant large even for accurate whiteners.
-  A second, interpolated bound is never worse than the first and always finite.
-- For damped whiteners, a third bound shows a trade-off: more damping reduces the calibration
+  The paper also proves an interpolated bound, which is never worse than the multiplicative one
+  and always finite.
+- For damped whiteners, another bound shows a trade-off: more damping reduces the calibration
   data needed but adds a bias.
 - Experiments on GPT-2 show that the average layer error also reflects the quality of the whole
   network: it ranks the whiteners nearly as perplexity does.
