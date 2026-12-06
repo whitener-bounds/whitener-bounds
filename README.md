@@ -20,15 +20,13 @@ whitener transfer to the compressed layer. In short:
   spectral gap, conditioning or invertibility, and it is sharp.
 - The factors themselves obey no such bound: a nearly exact whitener can give entirely wrong
   factors and a near-optimal output.
-- In the models studied, most input directions carry almost no activation energy, so the
-  constant is large even for accurate whiteners. An interpolated bound between the
-  multiplicative bound and an additive one is never worse than either and always finite.
-- For damped whiteners, the multiplicative bound applied to the damped objective separates a
-  variance term, governed by an effective dimension, from an explicit bias. The calibration
-  data needed then scale with this dimension, not the width, even for dependent tokens.
-- On six language models of up to 8B parameters and a vision transformer, every bound holds in
-  all 13,968 cases. On GPT-2, the average layer error ranks the whiteners nearly as perplexity
-  does, and activation drift explains the main exception.
+- In six language models of up to 8B parameters and a vision transformer, most input directions
+  carry almost no activation energy. This makes the constant large even for accurate whiteners.
+  A second, interpolated bound is never worse than the first and always finite.
+- For damped whiteners, a third bound shows a trade-off: more damping reduces the calibration
+  data needed but adds a bias.
+- Experiments on GPT-2 show that the average layer error also reflects the quality of the whole
+  network: it ranks the whiteners nearly as perplexity does.
 
 This repository contains the experiments, the JSON summaries of every run behind the paper,
 and the scripts that turn them into its tables, figures and the numbers its text quotes.
