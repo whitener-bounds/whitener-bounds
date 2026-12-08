@@ -285,12 +285,13 @@ H["token_equiv_min"], H["token_equiv_max"] = (min(equiv), max(equiv)) if equiv e
 rules = ["zero", "1e-4", "1e-2", "1", "cv", "cert", "bnd"]
 FLOOR = 1e-3        # excesses below 0.1% of the optimal squared error are treated as equal
 t = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{2pt}",
-     r"\caption{Choosing the ridge. For every layer, rank and calibration size $m$ the oracle is the "
+     r"\caption{Choosing the ridge, on the $72$ layers with at most $8192$ inputs. For each layer, rank and "
+     r"calibration size $m$ the oracle is the "
      r"$\lambda$ on the grid $\{0,10^{-6},10^{-4},10^{-3},10^{-2},10^{-1},1\}$ (relative) with the "
-     r"smallest measured excess; entries are the median and, in brackets, the maximum over all cases "
-     r"of the excess of each rule divided by the oracle excess ($1$ is optimal; excesses below $10^{-3}$ are "
-     r"floored at $10^{-3}$, so that differences that do not matter are not amplified). Fixed rules use the "
-     r"same $\lambda_{\rm rel}$ everywhere; the last three are the calibration-only rules of "
+     r"smallest measured squared excess; entries are the median and, in brackets, the maximum over all cases "
+     r"of the squared excess of each rule divided by that of the oracle ($1$ is optimal; squared excesses below "
+     r"$10^{-3}$ are floored at $10^{-3}$, so that differences that do not matter are not amplified). Fixed rules "
+     r"use the same $\lambda_{\rm rel}$ everywhere; the last three are the calibration-only rules of "
      r"Algorithm~\ref{alg:ridge}.}",
      r"\label{tab:ridge}",
      r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",

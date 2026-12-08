@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{2pt}
-\caption{Choosing the ridge. For every layer, rank and calibration size $m$ the oracle is the $\lambda$ on the grid $\{0,10^{-6},10^{-4},10^{-3},10^{-2},10^{-1},1\}$ (relative) with the smallest measured excess; entries are the median and, in brackets, the maximum over all cases of the excess of each rule divided by the oracle excess ($1$ is optimal; excesses below $10^{-3}$ are floored at $10^{-3}$, so that differences that do not matter are not amplified). Fixed rules use the same $\lambda_{\rm rel}$ everywhere; the last three are the calibration-only rules of Algorithm~\ref{alg:ridge}.}
+\caption{Choosing the ridge, on the $72$ layers with at most $8192$ inputs. For each layer, rank and calibration size $m$ the oracle is the $\lambda$ on the grid $\{0,10^{-6},10^{-4},10^{-3},10^{-2},10^{-1},1\}$ (relative) with the smallest measured squared excess; entries are the median and, in brackets, the maximum over all cases of the squared excess of each rule divided by that of the oracle ($1$ is optimal; squared excesses below $10^{-3}$ are floored at $10^{-3}$, so that differences that do not matter are not amplified). Fixed rules use the same $\lambda_{\rm rel}$ everywhere; the last three are the calibration-only rules of Algorithm~\ref{alg:ridge}.}
 \label{tab:ridge}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule

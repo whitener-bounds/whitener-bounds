@@ -102,8 +102,9 @@ out.append(r"\caption{(a) Effective rank of the activation second moment for eve
            r"calibration tokens, $f(\tM)/f(\Ms)-1$, for contiguous $512$-token windows (solid) and the same number of tokens "
            r"sampled independently from the same pool (dashed). (c) Median squared excess of the damped "
            r"surrogate $\Sigma_m+\lambda I$ against the relative ridge, pooled over the layers of the six "
-           r"language models. (d) Increase of the squared excess caused by the ridge at the largest $m$, against "
-           r"the bias term $\lambda_{\rm rel}\nu^\star$ of Corollary~\ref{cor:damped} (dashed: equality), all seven models; "
+           r"language models with at most $8192$ inputs. (d) Increase of the squared excess caused by the ridge at "
+           r"the largest $m$, against the bias term $\lambda_{\rm rel}\nu^\star$ of Corollary~\ref{cor:damped} "
+           r"(dashed: equality), for the layers of all seven models with at most $8192$ inputs; "
            r"all ranks are one eighth of full rank.}")
 out.append(r"\label{fig:layerwise}")
 out.append(r"\end{figure}")
