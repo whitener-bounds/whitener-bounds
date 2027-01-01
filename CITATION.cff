@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+type: software
+title: "whitener-bounds: code and result summaries for 'How Accurate Must the Whitener Be?'"
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/whitener-bounds/whitener-bounds"
+url: "https://whitener-bounds.github.io/"
+authors:
+  - family-names: Pham
+    given-names: Van Tien
+    orcid: "https://orcid.org/0000-0003-3890-7188"
+keywords:
+  - model compression
+  - low-rank approximation
+  - perturbation bounds
+  - calibration data
+  - neural networks
+preferred-citation:
+  type: article
+  title: "How Accurate Must the Whitener Be? Transfer Bounds for Activation-Aware Low-Rank Compression of Neural Networks"
+  authors:
+    - family-names: Pham
+      given-names: Van Tien
+      orcid: "https://orcid.org/0000-0003-3890-7188"
+  journal: Neurocomputing
+  issn: 0925-2312
+  start: 135823  # article number
+  year: 2026
+  doi: 10.1016/j.neucom.2026.135823
+  url: "https://doi.org/10.1016/j.neucom.2026.135823"

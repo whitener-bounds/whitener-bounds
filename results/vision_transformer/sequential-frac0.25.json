@@ -1,0 +1,40 @@
+{
+ "args": {
+  "calibration": "sequential",
+  "frac": 0.25,
+  "seed": 0,
+  "whiteners": "identity,diag@1024,asvd@1024,sub@4,sub@16,sub@64,sub@256,sub@1024,ref",
+  "ref_images": 4096,
+  "per_class": 10
+ },
+ "runs": {
+  "identity": {
+   "top1": 0.0626
+  },
+  "diag@1024": {
+   "top1": 0.1773
+  },
+  "asvd@1024": {
+   "top1": 0.2443
+  },
+  "sub@4": {
+   "top1": 0.1183
+  },
+  "sub@16": {
+   "top1": 0.2778
+  },
+  "sub@64": {
+   "top1": 0.41
+  },
+  "sub@256": {
+   "top1": 0.5046
+  },
+  "sub@1024": {
+   "top1": 0.5467
+  },
+  "ref": {
+   "top1": 0.546
+  }
+ },
+ "baseline": 0.8446
+}

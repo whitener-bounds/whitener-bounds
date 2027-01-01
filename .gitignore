@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Outputs of your own runs (the paper's summaries are in results/): token caches
+# and file lists in out/, Slurm logs in logs/, ImageNet if linked here
+out/
+logs/
+/imagenet
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
